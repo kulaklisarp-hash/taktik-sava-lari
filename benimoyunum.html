@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<body style="margin:0;background:black;overflow:hidden;">
+
+<canvas id="oyun" width="800" height="600" style="border:1px solid white;"></canvas>
+
+<script>
+const c = document.getElementById("oyun");
+const ctx = c.getContext("2d");
+
+let oyuncu = {x:350,y:550,w:100,h:20};
+let top = {x:Math.random()*800,y:0,r:15};
+let skor = 0;
+
+document.addEventListener("mousemove", e=>{
+    const rect = c.getBoundingClientRect();
+    oyuncu.x = e.clientX - rect.left - 50;
+});
+
+function oyun(){
+    ctx.clearRect(0,0,800,600);
+
+    ctx.fillStyle = "white";
+
+    // oyuncu
+    ctx.fillRect(oyuncu.x,oyuncu.y,oyuncu.w,oyuncu.h);
+
+    // top
+    ctx.beginPath();
+    ctx.arc(top.x,top.y,top.r,0,Math.PI*2);
+    ctx.fill();
+
+    top.y += 5;
+
+    // çarpışma
+    if(
+        top.y+top.r > oyuncu.y &&
+        top.x > oyuncu.x &&
+        top.x < oyuncu.x+oyuncu.w
+    ){
+        skor++;
+        top.x = Math.random()*800;
+        top.y = 0;
+    }
+
+    if(top.y > 600){
+        top.x = Math.random()*800;
+        top.y = 0;
+    }
+
+    ctx.font = "20px Arial";
+    ctx.fillText("Skor: "+skor,10,30);
+
+    requestAnimationFrame(oyun);
+}
+
+oyun();
+</script>
+
+</body>
+</html>
